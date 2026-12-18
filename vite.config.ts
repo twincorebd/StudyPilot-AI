@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// `vite build --mode pages` builds for GitHub Pages, served at /studypilot-ai/.
+// `vite build --mode pages` builds for GitHub Pages. Relative paths work under any repo name
+// (e.g. /StudyPilot-AI/), because the app uses hash routing.
 export default defineConfig(({ mode }) => ({
-  base: mode === 'pages' ? '/studypilot-ai/' : '/',
+  base: mode === 'pages' ? './' : '/',
   plugins: [react()],
   server: {
     port: 5173,

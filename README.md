@@ -9,7 +9,7 @@ different student / teacher / parent experiences.
 > No real names, photographs or sensitive personal information are required. Sign-in uses a
 > made-up username and a practice PIN that never leaves the browser.
 
-**Try it online, no install needed: https://aazanibrahim.github.io/studypilot-ai/**
+**Try it online, no install needed: https://twincorebd.github.io/StudyPilot-AI/**
 Sign in with a demo account (for example `maya`) and PIN `1234`. The online copy has no server,
 so the AI assistant runs on the offline engine and email-code sign-in is unavailable; run it
 locally (below) for live AI. Your data stays in your own browser.
