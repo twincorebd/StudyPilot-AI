@@ -208,6 +208,44 @@ const FACTS: Record<string, Fact[]> = {
   ],
 }
 
+/**
+ * Lower-case words of a text, with a simple plural rule ("cells" → "cell"), so a question and a
+ * note or fact can be compared word by word. Used by the assistant's lookup in lib/ai.ts.
+ */
+export function searchWords(text: string): Set<string> {
+  const out = new Set<string>()
+  for (const raw of text.toLowerCase().match(/[a-z0-9]+/g) ?? []) {
+    out.add(raw.length > 3 && raw.endsWith('s') && !raw.endsWith('ss') ? raw.slice(0, -1) : raw)
+  }
+  return out
+}
+
+export interface FactMatch {
+  topic: string
+  question: string
+  answer: string
+  why: string
+  /** How many of the search words the fact contains. */
+  score: number
+}
+
+/**
+ * Finds checked question-bank facts that contain more than half of the given keywords
+ * (from searchWords), best first. Returns at most `limit` matches.
+ */
+export function findFacts(keywords: string[], limit = 2): FactMatch[] {
+  if (!keywords.length) return []
+  const matches: FactMatch[] = []
+  for (const [topic, facts] of Object.entries(FACTS)) {
+    for (const fact of facts) {
+      const words = searchWords(`${fact.q} ${fact.answer} ${fact.why} ${fact.short?.q ?? ''}`)
+      const score = keywords.filter((k) => words.has(k)).length
+      if (score > keywords.length / 2) matches.push({ topic, question: fact.q, answer: fact.answer, why: fact.why, score })
+    }
+  }
+  return matches.sort((a, b) => b.score - a.score).slice(0, limit)
+}
+
 const MULTI: Record<string, MultiFact[]> = {
   cells: [
     { q: 'Which of these are found in both plant and animal cells?', options: ['Nucleus', 'Mitochondria', 'Cell wall', 'Chloroplast'], answers: ['Nucleus', 'Mitochondria'], why: 'Cell walls and chloroplasts are plant-only; nuclei and mitochondria are in both.', d: 2 },

@@ -21,7 +21,7 @@ mistakes and generated content requires review.
 | Intent | What is used |
 |---|---|
 | “What should I study?” | `computePriorities()` — real tasks, deadlines, mastery, budget |
-| “Explain algebra / cells / fractions…” | A curated concept library with simpler/grade/advanced explanations |
+| “Explain …” / “What is …” / any other study question | The four-step lookup below |
 | “Quiz me” | Verified question bank + weak-topic selection + grade difficulty |
 | “Analyse my mistakes” | Incorrect answers grouped by topic from recent attempts |
 | “What are my weak topics?” | `weakTopics()` from mastery evidence only |
@@ -30,8 +30,29 @@ mistakes and generated content requires review.
 | “I feel overwhelmed” | Task broken into five concrete steps |
 | “How am I doing?” | Real attempt accuracy, study minutes, streak and grade average |
 
-If the request is outside the verified library, the assistant says so instead of pretending to
-know. This is deliberate: a small, honest system is more trustworthy than a fake chatbot.
+### Answering a study question: the four-step lookup
+
+`lookupAnswer()` in `lib/ai.ts` answers explain questions, and any question no other intent
+caught. It tries four places in order and stops at the first that matches:
+
+1. **The student's own notes.** The question is split into keywords (common words such as
+   “the”, “what” and “explain” are dropped, and “cells” counts as “cell”). A note matches when it
+   contains more than half of the keywords; a keyword in the note's title counts double when
+   picking the best note. The reply is a short extractive summary of that note and starts
+   *From your note “…”*.
+2. **The checked question bank** (`findFacts()` in `data/questions.ts`). Facts are matched the
+   same way. The reply shows the best one or two facts with their explanations and says they come
+   from the checked StudyPilot question bank.
+3. **The starter library.** Ten short concept explanations written and checked by the team
+   (algebra, geometry, fractions, cells, forces, photosynthesis, grammar, essay, exam, revision),
+   with simpler / grade / advanced versions. The reply says it comes from the starter library.
+4. **Nothing found.** The assistant says the answer is not in the student's notes or the question
+   bank, suggests adding a note or asking a teacher, and lists what it can do. It never invents
+   an answer.
+
+So “What does the nucleus do?” is answered from Maya's own cell note if she has one, and “Why is
+the sky blue?” gets the honest “not found” reply. This is deliberate: a small, honest system is
+more trustworthy than a fake chatbot.
 
 **Tone and detail settings** change the offline answer style. Explanation level
 (`simpler`/`grade`/`advanced`) selects different concept text.

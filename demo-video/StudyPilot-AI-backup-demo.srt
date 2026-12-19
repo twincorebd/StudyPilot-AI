@@ -1,135 +1,143 @@
 1
-00:00:00,160 --> 00:00:03,523
+00:00:00,162 --> 00:00:03,521
 StudyPilot AI: your smart study space, for every grade. By Aazan and Ayyat, 7B.
 
 2
-00:00:03,723 --> 00:00:05,493
+00:00:03,721 --> 00:00:05,486
 Part 1: the student.
 
 3
-00:00:05,696 --> 00:00:09,846
+00:00:05,688 --> 00:00:09,455
 Maya, a fictional Grade 8 student, signs in with a PIN.
 
 4
-00:00:10,046 --> 00:00:11,268
+00:00:09,655 --> 00:00:10,873
 Today’s plan is built from deadlines, weak topics and free time.
 
 5
-00:00:11,468 --> 00:00:13,477
+00:00:11,073 --> 00:00:13,095
 Why this? shows the exact points behind each pick.
 
 6
-00:00:13,677 --> 00:00:18,808
+00:00:13,295 --> 00:00:18,418
 New tasks ask for just the basics. Extras hide under More options.
 
 7
-00:00:19,008 --> 00:00:21,843
+00:00:18,618 --> 00:00:21,419
 Finish homework and it suggests a quick quiz to lock it in.
 
 8
-00:00:22,043 --> 00:00:25,230
+00:00:21,619 --> 00:00:24,811
 The quiz maker picks her weakest topic, or topics from a syllabus photo.
 
 9
-00:00:25,430 --> 00:00:29,564
+00:00:25,011 --> 00:00:29,216
 Fresh questions every time, each checked with an explanation.
 
 10
-00:00:29,764 --> 00:00:33,720
+00:00:29,416 --> 00:00:33,101
 ⏩ Fast-forward: she answers the rest…
 
 11
-00:00:33,920 --> 00:00:35,636
+00:00:33,301 --> 00:00:35,012
 Results: accuracy, a new badge and a review of every answer.
 
 12
-00:00:35,836 --> 00:00:39,247
+00:00:35,212 --> 00:00:38,604
 Flashcards come back on a spaced-repetition schedule.
 
 13
-00:00:39,447 --> 00:00:43,645
+00:00:38,804 --> 00:00:42,737
 The AI assistant answers from her own data, and says which engine replied.
 
 14
-00:00:43,845 --> 00:00:48,151
-Focus Mode: a study timer that logs real study minutes.
+00:00:42,937 --> 00:00:48,688
+Ask a study question and it looks in her own notes first, then the checked question bank.
 
 15
-00:00:48,351 --> 00:00:51,163
-My Progress tracks mastery per topic, from real evidence only.
+00:00:48,888 --> 00:00:55,912
+Not in her notes or the question bank? It says so instead of guessing.
 
 16
-00:00:51,363 --> 00:00:53,633
-Grade 8+ starts with the shop, leaderboard and XP off. She can switch them on.
+00:00:56,112 --> 00:01:00,422
+Focus Mode: a study timer that logs real study minutes.
 
 17
-00:00:53,833 --> 00:00:56,406
-She turns on the Reward Shop and XP and levels.
+00:01:00,622 --> 00:01:03,358
+My Progress tracks mastery per topic, from real evidence only.
 
 18
-00:00:56,606 --> 00:00:58,756
-The Reward Shop is back in her sidebar. Coins come only from finished quizzes.
+00:01:03,558 --> 00:01:05,736
+Grade 8+ starts with the shop, leaderboard and XP off. She can switch them on.
 
 19
-00:00:58,956 --> 00:01:01,772
-She spends her coins on a premium profile picture.
+00:01:05,936 --> 00:01:08,499
+She turns on the Reward Shop and XP and levels.
 
 20
-00:01:01,972 --> 00:01:03,496
-XP and levels: her level and XP now show in the sidebar…
+00:01:08,699 --> 00:01:10,822
+The Reward Shop is back in her sidebar. Coins come only from finished quizzes.
 
 21
-00:01:03,696 --> 00:01:07,441
-…and Achievements shows her level, XP to the next level and badges.
+00:01:11,022 --> 00:01:13,849
+She spends her coins on a premium profile picture.
 
 22
-00:01:07,642 --> 00:01:09,408
-Part 2: the teacher.
+00:01:14,049 --> 00:01:15,571
+XP and levels: her level and XP now show in the sidebar…
 
 23
-00:01:09,623 --> 00:01:15,227
-Mr Rivera sees active work and the class-wide weak spot.
+00:01:15,771 --> 00:01:19,508
+…and Achievements shows her level, XP to the next level and badges.
 
 24
-00:01:15,427 --> 00:01:17,940
-Classrooms sort topics weakest first.
+00:01:19,709 --> 00:01:21,470
+Part 2: the teacher.
 
 25
-00:01:18,140 --> 00:01:23,129
-One click turns that topic into a revision task for every linked student.
+00:01:21,674 --> 00:01:27,295
+Mr Rivera sees active work and the class-wide weak spot.
 
 26
-00:01:23,330 --> 00:01:25,088
-Part 3: the parent.
+00:01:27,495 --> 00:01:30,016
+Classrooms sort topics weakest first.
 
 27
-00:01:25,289 --> 00:01:31,700
-Jordan gets a read-only view of Maya’s learning.
+00:01:30,216 --> 00:01:35,231
+One click turns that topic into a revision task for every linked student.
 
 28
-00:01:31,900 --> 00:01:35,120
-The teacher’s new task is already in her workload.
+00:01:35,432 --> 00:01:37,201
+Part 3: the parent.
 
 29
-00:01:35,320 --> 00:01:36,952
-Parent restrictions: Focus controls decide what Maya can use.
+00:01:37,402 --> 00:01:43,846
+Jordan gets a read-only view of Maya’s learning.
 
 30
-00:01:37,152 --> 00:01:39,265
-Jordan blocks the Reward Shop so she can focus on studying…
+00:01:44,046 --> 00:01:47,241
+The teacher’s new task is already in her workload.
 
 31
-00:01:39,465 --> 00:01:42,790
-…and the leaderboard and XP too. Nothing is deleted.
+00:01:47,441 --> 00:01:49,064
+Parent restrictions: Focus controls decide what Maya can use.
 
 32
-00:01:42,990 --> 00:01:49,508
-Back on Maya’s account, the shop is gone from her sidebar…
+00:01:49,264 --> 00:01:51,395
+Jordan blocks the Reward Shop so she can focus on studying…
 
 33
-00:01:49,708 --> 00:01:54,643
-…and her switches say “Turned off by your parent”.
+00:01:51,595 --> 00:01:54,921
+…and the leaderboard and XP too. Nothing is deleted.
 
 34
-00:01:54,856 --> 00:01:57,666
+00:01:55,121 --> 00:02:01,695
+Back on Maya’s account, the shop is gone from her sidebar…
+
+35
+00:02:01,895 --> 00:02:06,842
+…and her switches say “Turned off by your parent”.
+
+36
+00:02:07,054 --> 00:02:09,887
 Thanks for watching! All data shown is fictional.

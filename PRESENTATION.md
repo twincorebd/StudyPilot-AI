@@ -1,154 +1,156 @@
-# Three-Minute Judge Demonstration
+# Our Three-Minute Demo
 
-Goal: show one connected learning loop, not a tour of every page. Keep browser zoom at 100%,
-use the dark or light theme you prefer, and reset demonstration data before presenting.
+This is the script we use when we show StudyPilot to the judges. The aim is to show one student's
+work feeding into her plan, not to click through every page.
 
-**Before you start**
+**Before we start**
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the app, sign in as **maya** (PIN 1234), and navigate to **Settings → Data management → Reset
-demonstration data** if previous testing changed the seed. Use a desktop browser. Close other
-pop-ups.
+- Open the app and sign in as **maya** (PIN 1234).
+- If we've been testing, go to **Settings → Data management → Reset demonstration data** so
+  everything starts fresh.
+- Use a laptop browser at 100% zoom, and close any pop-ups.
+- If we're using the live AI, ask the assistant one question a few minutes early. The first
+  answer can take over a minute while the model loads, and after that it takes a few seconds.
 
 ---
 
-## 0:00–0:20 — Who we are, the problem and the promise
+## 0:00–0:20 · Who we are and the problem
 
-> “We are [team names], Grade [X]. We built StudyPilot with React, TypeScript and Vite. Data is saved
-> in the browser, and an optional Node server connects a live AI model so no API key reaches the
-> browser. We used OpenCode with DeepSeek to build the first version and Claude Code to review and
-> improve it — our Credits page lists everything.”
+> "We're Aazan and Ayyat from Team TwinCore, and we're both in Grade 7. We built StudyPilot with
+> React, TypeScript and Vite. Your data is saved in the browser, and a small Node server connects
+> a live AI model, so the secret key never reaches the browser. OpenCode with DeepSeek helped us
+> build the first version, and Claude Code helped us review and improve it. Everything we used
+> is on our Credits page."
 
-(The guide requires teams to state grade levels and tech stack at the start.)
+(The guide says we have to give our grades and tech stack at the start.)
 
+> "Students already have lots of apps: homework apps, timers, notes, flashcards. None of them talk
+> to each other. StudyPilot is one study space that looks at how you're actually doing and tells
+> you what to do next."
 
-> “Students do not lack apps. They have homework apps, revision apps, timers, notes and
-> leaderboards — all disconnected. StudyPilot is one smart study space that looks at a student’s
-> actual performance and tells them what to do next.”
+Point at Maya's dashboard. She is a made-up Grade 8 student.
 
-Point at Maya’s dashboard (Grade 8 demonstration student).
+> "This isn't a timetable we typed in. The plan comes from her real science test, her quiz
+> results and how much time she has today."
 
-> “This is not a generic timetable. The plan is built from her real science test, her actual
-> mastery evidence and the time she has available.”
-
-## 0:20–0:55 — Show adaptive evidence, not fake AI
+## 0:20–0:55 · A quiz that changes the plan
 
 Open **Next best move → Practise this**.
 
-> “StudyPilot noticed Algebra has the weakest evidence. It generates a short standard quiz at
-> Grade 8 difficulty. Questions come from verified templates, not a mocked chatbot.”
+> "StudyPilot noticed that Algebra is her weakest topic, so it makes a short quiz at her level.
+> The questions come from templates we checked, not from a chatbot."
 
-Answer 2–3 questions. After one wrong answer, show the explanation.
+Answer two or three questions. Get one wrong on purpose and show the explanation.
 
-> “Feedback is instant and deterministic. The answer is checked against a real answer key, and
-> the explanation is visible.”
+> "The feedback is instant. The answer is checked against a real answer key, and it tells you
+> why."
 
-Finish or exit the quiz. Open **My Progress**.
+Finish or leave the quiz, then open **My Progress**.
 
-> “That attempt updates topic mastery, accuracy and the plan. Mastery needs at least three
-> answers; otherwise it stays ‘Not assessed yet’. We never label a learner weak from one test.”
+> "That quiz has already changed her mastery and her plan. A topic needs at least three answers
+> before it gets a score. Until then it says 'Not assessed yet'. We never call someone weak
+> because of one quiz."
 
-Point to the mastery bars and grade estimate.
+Point at the mastery bars and the grade estimate.
 
-> “The grade prediction is a transparent weighted trend, labelled as an estimate — not a promise.”
+> "The grade prediction is a trend, and the app labels it as an estimate, not a promise."
 
-## 0:55–1:25 — Work, focus and the daily plan
+## 0:55–1:25 · Work, focus and the assistant
 
 Open **My Work**.
 
-> “Homework, assignments, tests and exams live in one place. Each event can have several
-> reminders, like one week, one day and thirty minutes before an exam.”
+> "Homework, tests and exams are all in one place. Each one can have more than one reminder,
+> like a week before, a day before and thirty minutes before."
 
-Open a task and show multiple reminder chips.
+Open a task to show the reminders, then open **Focus Mode** and start a short session.
 
-Open **Focus Mode**, start a short session, pause and resume.
+> "Focus Mode is a timer that counts real study time as progress. Pop quizzes won't interrupt
+> a focus session or a quiz."
 
-> “A distraction-free Pomodoro timer, locally generated ambient sound, and automatic study-time
-> logging. Pop quizzes are blocked during focus and quizzes.”
+Open the **AI Assistant** and ask "What does the nucleus do?"
 
-Go back to the dashboard.
+> "When you ask a study question, the assistant looks in your own notes first, then in our
+> checked question bank, then in a small library we wrote. Here it's quoting Maya's own note.
+> If it can't find the answer in any of those, it says so instead of guessing. The badge at the
+> top shows which engine answered."
 
-> “Completing work and study sessions immediately change the plan. The recommendation is
-> explainable — every block says why.”
+## 1:25–1:55 · It changes with your grade
 
-## 1:25–1:55 — Grade-adaptive experience and appearance
+Open **Settings → Study preferences** and change Maya's grade from 8 to 3.
 
-Open Settings → Study preferences, change Maya’s grade from 8 to 3.
+> "It doesn't just change colour. The menu names, text size, spacing and quiz difficulty all
+> change for a younger student, and none of Maya's work is lost."
 
-> “The interface is not just recoloured. Navigation language, typography, spacing, widgets and
-> quiz difficulty change for a junior learner. Maya’s data is preserved.”
-
-Point out **My Den / My Jobs / Play & Learn** and the larger controls. Change back to 8.
+Point at **My Den / My Jobs / Play & Learn** and the bigger buttons. Change the grade back to 8.
 
 Open **Settings → Appearance**.
 
-> “Every profile has independent light and dark palettes, twelve presets, custom colours, fonts,
-> contrast warnings, reduced motion and accessibility options. An older student can still choose
-> a playful theme.”
+> "Every profile has its own light and dark colours, twelve themes, its own fonts and options
+> like bigger text and less motion."
 
-Show one preset or toggle light/dark.
+Show one theme, or switch between light and dark.
 
-## 1:55–2:25 — Three real experiences
+## 1:55–2:25 · Teachers and parents
 
-Open the avatar menu, choose **Daniel Rivera (Teacher)** and enter PIN 1234.
+Open the avatar menu, choose **Daniel Rivera (Teacher)** and type PIN 1234.
 
-> “Teachers get a separate professional workspace: three classrooms, collective weak topics,
-> support signals and assignment publishing.”
+> "Teachers get their own space: their classes, the topics the class finds hardest, and
+> assignments."
 
-Click **Assignments → New assignment**, fill a title quickly and publish.
+Click **Assignments → New assignment**, type a title and publish it.
 
-> “Publishing writes the task into the linked fictional student’s My Work, with teacher
-> attribution and reminders. Student and teacher settings stay independent.”
+> "When he publishes this, it appears in each linked student's My Work, with his name and
+> reminders."
 
 Switch to **Jordan Chen (Parent)** the same way (PIN 1234).
 
-> “Parents get a calm read-only view of their two fictional children — workload, study time,
-> strengths and practical support suggestions. A parent can never overwrite a child’s learning
-> settings.”
+> "Parents get a calm view of their children's work, study time and strengths. They can switch
+> off the shop, leaderboard or XP to help their child focus, but they can't change the child's
+> work."
 
 Scroll to the weekly summary.
 
-## 2:25–2:50 — Community, gamification and honesty
+## 2:25–2:50 · Rewards, done fairly
 
-Open **Leaderboard** (as Maya if time allows).
+Open **Leaderboard** (as Maya, if there's time).
 
-> “Monthly rankings count only unique standard quizzes completed at 80% or higher. Accuracy
-> breaks ties, duplicate quiz keys cannot farm ranks, and the board resets monthly. Participation
-> is optional and private grades never appear.”
+> "The monthly leaderboard only counts different quizzes passed with 80% or more. You can't
+> repeat the same quiz to climb, and private grades never show."
 
-Optionally open **Pop Quiz Settings → Preview now** to show a personalised short retrieval prompt
-with Start/Remind/Skip.
+If there's time, open **Pop Quiz Settings → Preview now** to show a pop quiz.
 
-> “Pop quizzes never punish skipping and never interrupt a quiz or focus session.”
+> "Pop quizzes never punish you for skipping, and never interrupt a quiz or focus session."
 
 Close the pop-up.
 
-## 2:50–3:00 — Close with the honest AI story
+## 2:50–3:00 · Close
 
-> “Offline, the intelligence is a verified, explainable rules and evidence engine using real
-> student data and spaced repetition. Live AI can be connected through a secure server proxy, but
-> we label which mode answered, we never expose API keys, and we clearly say AI can make
-> mistakes. Notifications are in-app while the browser is open — we do not pretend closed-browser
-> push exists. Thank you.”
+> "Without internet, StudyPilot's AI is a set of rules that works from real student data, and you
+> can see why it picks everything. A live model can be added through our server, but the app
+> always says which one answered, never shows the key, and says AI can make mistakes. If it
+> doesn't know something, it tells you. Thank you."
 
 ---
 
-## Backup answers if a click fails
+## If something goes wrong
 
-- If a live AI key is not configured, say: “This is the offline verified engine; the badge at the
-  top of the assistant tells you which mode is active.”
-- If a pop-up does not appear, use **Pop Quiz Settings → Preview now**.
-- If the quiz bank is short, explain it is a finite verified bank and the preview shows exactly
-  how many questions are available.
-- If the demo has been changed, **Reset demonstration data** restores the fictional seed.
+- **The live AI isn't set up:** "This is the offline engine. The badge at the top of the
+  assistant shows which one is answering."
+- **The live AI is slow:** wait a moment. If it times out, the offline engine answers and the app
+  says so.
+- **A pop quiz doesn't appear:** open **Pop Quiz Settings → Preview now**.
+- **The quiz runs out of questions:** the question bank is a fixed, checked set, and the preview
+  shows how many questions it has.
+- **The demo data has changed:** **Reset demonstration data** puts the sample data back.
 
-## Do not claim
+## Things we never say
 
-- Do not say live AI is running when the badge says offline.
-- Do not say reminders work after the browser is closed.
-- Do not call the demo profiles real users.
-- Do not claim a team member built a part you cannot explain.
+- That the live AI is running when the badge says offline.
+- That reminders work after the browser is closed.
+- That the demo profiles are real people.
+- That one of us built a part we can't explain.

@@ -55,7 +55,7 @@ npm run dev          # development server (offline AI unless proxy running)
 npm run dev:live     # local Ollama AI proxy + frontend together
 npm run build        # TypeScript check + production build
 npm run preview      # preview the production build
-npm test             # 95 automated tests (algorithms, sign-in, Google + email, accounts)
+npm test             # 107 automated tests (algorithms, sign-in, Google + email, accounts)
 npm run server       # optional secure live-AI proxy (port 8787)
 ```
 
@@ -198,7 +198,9 @@ roles (Jordan sees Maya and Leo; Daniel’s published work appears in linked stu
   the text is shown for checking before it picks quiz topics or becomes study material. Topic picking
   only matches topic names already in the question bank.
 - **AI:** The offline engine is deterministic and rule-based. It is not a general-purpose
-  language model. Live AI is only enabled when a server key is configured and
+  language model. A study question is answered from the student's own notes first, then the
+  checked question bank, then a small team-written starter library; if none match it says so
+  and does not guess. Every reply names its source. Live AI is only enabled when a server key is configured and
   `VITE_LIVE_AI=true`; the key never reaches the browser. AI can make mistakes and generated
   study content must be reviewed before use.
 - **Notifications:** reminders work while the page is open. A closed browser cannot receive

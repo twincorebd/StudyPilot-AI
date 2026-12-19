@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { BrainCircuit, Compass, KeyRound, LogIn, Mail, ShieldCheck, Target, UserPlus, Users } from 'lucide-react'
 import { useApp } from '../store/AppStore'
 import { useAuth } from '../store/AuthStore'
@@ -8,6 +8,7 @@ import { cloudConfigured } from '../lib/cloud'
 import { Alert, Avatar, Button, Field, Input } from '../components/ui'
 import { GoogleSignInButton, googleSignInAvailable } from '../components/GoogleSignIn'
 import { EmailCodeForm } from '../components/EmailCodeForm'
+import { getEmailHealth } from '../lib/emailApi'
 
 export function LoginPage() {
   const { state } = useApp()
@@ -17,6 +18,13 @@ export function LoginPage() {
   const [pin, setPin] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [mode, setMode] = useState<'pin' | 'email'>('pin')
+  // The "Email code" tab only appears when the server says a mail service is set up.
+  const [emailReady, setEmailReady] = useState(false)
+  useEffect(() => {
+    let alive = true
+    getEmailHealth().then((health) => { if (alive) setEmailReady(health?.configured === true) })
+    return () => { alive = false }
+  }, [])
   const pinRef = useRef<HTMLInputElement>(null)
 
   const demoAccounts = DEMO_ACCOUNTS
@@ -105,12 +113,12 @@ export function LoginPage() {
             <p className="eyebrow">Welcome back</p>
             <h2 className="display-title mt-2 text-3xl">Sign in</h2>
 
-            <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl border p-1" style={{ borderColor: 'var(--border)' }}>
+            {emailReady && <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl border p-1" style={{ borderColor: 'var(--border)' }}>
               <button type="button" onClick={() => { setMode('pin'); setError(null) }} className="rounded-lg px-3 py-2 text-xs font-semibold" style={{ background: mode === 'pin' ? 'var(--primary)' : 'transparent', color: mode === 'pin' ? 'var(--primary-contrast)' : 'var(--text-muted)' }}><KeyRound size={12} className="mr-1 inline" /> Username & PIN</button>
               <button type="button" onClick={() => { setMode('email'); setError(null) }} className="rounded-lg px-3 py-2 text-xs font-semibold" style={{ background: mode === 'email' ? 'var(--primary)' : 'transparent', color: mode === 'email' ? 'var(--primary-contrast)' : 'var(--text-muted)' }}><Mail size={12} className="mr-1 inline" /> Email code</button>
-            </div>
+            </div>}
 
-            {mode === 'pin' ? (
+            {mode === 'pin' || !emailReady ? (
               <form onSubmit={submit} className="mt-4 space-y-4" noValidate>
                 <Field label="Username" htmlFor="login-username">
                   <Input id="login-username" value={username} onChange={(e) => setUsername(e.target.value.replace(/\s/g, ''))} autoComplete="username" autoFocus placeholder="e.g. maya" maxLength={20} />

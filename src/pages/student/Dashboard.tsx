@@ -398,7 +398,7 @@ export function StudentDashboard() {
               <p className="mt-1 text-[0.72rem] muted leading-relaxed">
                 {top.mastery === null
                   ? `A short baseline check turns “unknown” into evidence. It will not count as a weakness yet.`
-                  : `${subject?.name} master evidence from ${top.evidenceCount} answers${top.trend < 0 ? ', trending down recently' : top.trend > 0 ? ', improving recently' : ''}. ${top.mastery < 60 ? 'A focused retrieval block is the highest-value use of your next 15 minutes.' : 'A quick revisit will keep it secure.'}`}
+                  : `${subject?.name} mastery evidence from ${top.evidenceCount} answers${top.trend < 0 ? ', trending down recently' : top.trend > 0 ? ', improving recently' : ''}. ${top.mastery < 60 ? 'A focused retrieval block is the highest-value use of your next 15 minutes.' : 'A quick revisit will keep it secure.'}`}
               </p>
             </div>
             {recommendations.length > 1 ? (
