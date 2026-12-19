@@ -142,6 +142,18 @@ export function strongTopics(mastery: Record<string, MasteryEntry>, limit = 5): 
     .slice(0, limit)
 }
 
+/** Strengths and practice areas without overlap: the assessed topics are ranked by mastery,
+ *  the top half (at most `limit`) are strengths and the rest (lowest first, at most `limit`)
+ *  are practice areas, each scoring below every strength. No topic is ever shown as both. */
+export function strengthsAndFocus(mastery: Record<string, MasteryEntry>, limit = 5): { strong: MasteryEntry[]; weak: MasteryEntry[] } {
+  const ranked = strongTopics(mastery, Infinity)
+  const strong = ranked.slice(0, Math.min(limit, Math.ceil(ranked.length / 2)))
+  const floor = strong.length ? Math.min(...strong.map((t) => t.mastery ?? 0)) : Infinity
+  // A practice area always scores lower than every strength, so a tie never lands in both lists.
+  const weak = ranked.slice(strong.length).filter((t) => (t.mastery ?? 0) < floor).reverse().slice(0, limit)
+  return { strong, weak }
+}
+
 export function dueRevisionTopics(mastery: Record<string, MasteryEntry>, now = new Date(), limit = 5): MasteryEntry[] {
   return Object.values(mastery)
     .filter((m) => m.mastery !== null)

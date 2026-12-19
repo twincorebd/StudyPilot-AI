@@ -10,7 +10,7 @@ import {
 } from 'recharts'
 import { useApp } from '../../store/AppStore'
 import { letterGrade, overallAverage, predictGrade, subjectGradeAverage } from '../../lib/grades'
-import { subjectMastery, weakTopics, strongTopics as getStrongTopics } from '../../lib/mastery'
+import { subjectMastery, strengthsAndFocus } from '../../lib/mastery'
 import { studyStreak, weeklyStudyMinutes } from '../../lib/priority'
 import { averageAccuracy } from '../../lib/ai'
 import { addDays, dateKey, formatDate, minutesLabel, round, uid } from '../../lib/utils'
@@ -29,8 +29,7 @@ export function ProgressPage() {
   const totalMinutes = activeStudent.sessions.reduce((s, x) => s + x.minutes, 0)
   const accuracy = averageAccuracy(activeStudent)
   const avgGrade = overallAverage(activeStudent.grades)
-  const weak = weakTopics(activeMastery, 5)
-  const strong = getStrongTopics(activeMastery, 5)
+  const { strong, weak } = strengthsAndFocus(activeMastery, 5)
   const assessed = Object.values(activeMastery).filter((m) => m.mastery !== null)
   const overall = predictGrade(activeStudent.grades, null)
   const completedTasks = activeStudent.tasks.filter((t) => t.completed).length

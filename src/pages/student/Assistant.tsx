@@ -10,7 +10,7 @@ import { offlineAssistantReply, callLiveAI, checkLiveAI, type AssistantReply } f
 import { computePriorities, studyStreak } from '../../lib/priority'
 import { weakTopics } from '../../lib/mastery'
 import { overallAverage } from '../../lib/grades'
-import { minutesLabel } from '../../lib/utils'
+import { daysUntil, minutesLabel } from '../../lib/utils'
 import { Alert, Avatar, Button, Card, SectionHeader, Textarea } from '../../components/ui'
 
 interface ChatItem extends ChatMessage {
@@ -219,7 +219,7 @@ export function AssistantPage() {
               <ContextRow label="Learner" value={`${activeProfile.displayName} · Grade ${activeProfile.gradeLevel ?? '—'}`} />
               <ContextRow label="Subjects" value={`${activeStudent.subjects.length} active`} />
               <ContextRow label="Study evidence" value={`${activeStudent.attempts.length} quizzes · ${Object.values(activeMastery).filter((m) => m.mastery !== null).length} topics assessed`} />
-              <ContextRow label="Upcoming" value={nextExam ? `${nextExam.title} in ${Math.max(0, Math.ceil((new Date(nextExam.due).getTime() - Date.now()) / 86400000))} days` : 'No tests or exams'} />
+              <ContextRow label="Upcoming" value={nextExam ? `${nextExam.title} in ${Math.max(0, daysUntil(nextExam.due))} days` : 'No tests or exams'} />
               <ContextRow label="Available today" value={minutesLabel(priorities.budget)} />
               <ContextRow label="Weak evidence" value={weak.length ? weak.slice(0, 2).map((w) => w.topicName).join(', ') : 'None identified yet'} />
               <ContextRow label="Grade average" value={avg !== null ? `${Math.round(avg)}%` : 'No grades'} />

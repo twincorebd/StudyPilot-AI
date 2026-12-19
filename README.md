@@ -55,7 +55,7 @@ npm run dev          # development server (offline AI unless proxy running)
 npm run dev:live     # local Ollama AI proxy + frontend together
 npm run build        # TypeScript check + production build
 npm run preview      # preview the production build
-npm test             # 107 automated tests (algorithms, sign-in, Google + email, accounts)
+npm test             # 116 automated tests (algorithms, sign-in, Google + email, accounts)
 npm run server       # optional secure live-AI proxy (port 8787)
 ```
 

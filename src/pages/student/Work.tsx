@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import { useApp } from '../../store/AppStore'
 import type { Task, TaskAttachment } from '../../types'
-import { addDays, dateKey, formatDate, hoursUntil, minutesLabel, relativeDay, uid } from '../../lib/utils'
+import { addDays, dateKey, daysUntil, formatDate, hoursUntil, minutesLabel, relativeDay, uid } from '../../lib/utils'
 import { categoryForTask, offsetLabel, REMINDER_OFFSETS } from '../../lib/reminders'
 import { parseTaskText } from '../../lib/taskImport'
 import { Button, Card, ConfirmDialog, EmptyState, Field, Input, Modal, MoreOptions, SectionHeader, Select, Tabs, Textarea } from '../../components/ui'
@@ -345,7 +345,7 @@ export function WorkPage() {
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-3">
             {exams.length ? exams.map((exam) => {
-              const days = Math.ceil((new Date(exam.due).getTime() - now.getTime()) / 86400000)
+              const days = daysUntil(exam.due, now)
               const subject = subjectFor(exam.subjectId)
               const weakForSubject = activeStudent.subjects.find((s) => s.id === exam.subjectId)
               return (
@@ -385,7 +385,7 @@ export function WorkPage() {
                   <div key={e.id} className="flex items-center gap-2 text-xs">
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: subjectFor(e.subjectId)?.color }} />
                     <span className="flex-1 truncate">{e.title}</span>
-                    <span className="numeric font-semibold">{Math.max(0, Math.ceil((new Date(e.due).getTime() - now.getTime()) / 86400000))}d</span>
+                    <span className="numeric font-semibold">{Math.max(0, daysUntil(e.due, now))}d</span>
                   </div>
                 ))}
                 {!exams.length ? <p className="text-[0.68rem] faint">No countdowns yet.</p> : null}

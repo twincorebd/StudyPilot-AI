@@ -1,7 +1,7 @@
 import type { MasteryEntry, Profile, StudentData } from '../types'
 import { averageAccuracy } from './ai'
 import { overallAverage } from './grades'
-import { weakTopics, strongTopics, subjectMastery } from './mastery'
+import { strengthsAndFocus, subjectMastery } from './mastery'
 import { studyStreak } from './priority'
 import { addDays, minutesLabel, relativeDay } from './utils'
 
@@ -36,8 +36,7 @@ export function buildParentSummary(child: Profile, data: StudentData, now = new 
   const accuracy = averageAccuracy(data)
   const avgGrade = overallAverage(data.grades)
   const streak = studyStreak(data.sessions, now)
-  const weak = weakTopics(data.mastery, 3)
-  const strong = strongTopics(data.mastery, 2)
+  const { strong, weak } = strengthsAndFocus(data.mastery, 3)
   const nextExam = open.filter((t) => t.type === 'test' || t.type === 'exam').sort((a, b) => new Date(a.due).getTime() - new Date(b.due).getTime())[0] ?? null
   const dueCards = data.flashcards.filter((c) => new Date(c.due).getTime() <= now.getTime()).length
   const strongestSubject = data.subjects.map((s) => ({ name: s.name, m: subjectMastery(s, data.mastery).value })).filter((s) => s.m !== null).sort((a, b) => (b.m ?? 0) - (a.m ?? 0))[0]
@@ -54,7 +53,7 @@ export function buildParentSummary(child: Profile, data: StudentData, now = new 
   const attention: string[] = []
   if (overdue.length) attention.push(`${overdue.length} task${overdue.length > 1 ? 's are' : ' is'} overdue: ${overdue.slice(0, 2).map((t) => t.title).join(', ')}.`)
   if (weak[0]) attention.push(`${weak[0].topicName} has ${weak[0].mastery}% evidence-backed mastery and is due for practice.`)
-  if (weakestSubject && (weakestSubject.m ?? 100) < 65) attention.push(`${weakestSubject.name} is the area where a little support would help most.`)
+  if (weakestSubject && weakestSubject.name !== strongestSubject?.name && (weakestSubject.m ?? 100) < 65) attention.push(`${weakestSubject.name} is the area where a little support would help most.`)
   if (nextExam) attention.push(`${nextExam.title} is due ${relativeDay(nextExam.due, now)}.`)
   if (accuracy !== null && accuracy < 70) attention.push(`Recent quiz accuracy is ${accuracy}%; reviewing mistakes would help more than rereading.`)
   if (!attention.length) attention.push('No urgent academic flags in the current evidence. Keep the routine steady.')

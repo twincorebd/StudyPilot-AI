@@ -76,8 +76,10 @@ export function startOfWeek(d = new Date(), weekStart: 'monday' | 'sunday' = 'mo
   return addDays(start, diff)
 }
 
+/** Whole calendar days from today to the date (0 = today, 1 = tomorrow, -1 = yesterday).
+ *  Every deadline countdown uses this, so "In 5 days" reads the same on every page. */
 export function daysUntil(iso: string, now = new Date()) {
-  return Math.ceil((new Date(iso).getTime() - now.getTime()) / 86400000)
+  return Math.round((startOfDay(new Date(iso)).getTime() - startOfDay(now).getTime()) / 86400000)
 }
 
 export function hoursUntil(iso: string, now = new Date()) {
@@ -105,7 +107,7 @@ export function formatTime(d: Date, timeFormat = '24h') {
 
 export function relativeDay(iso: string, now = new Date()) {
   const target = new Date(iso)
-  const diff = Math.round((startOfDay(target).getTime() - startOfDay(now).getTime()) / 86400000)
+  const diff = daysUntil(iso, now)
   if (diff === 0) return 'Today'
   if (diff === 1) return 'Tomorrow'
   if (diff === -1) return 'Yesterday'

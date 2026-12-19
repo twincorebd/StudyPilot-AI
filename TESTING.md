@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite currently has **107 tests**, all passing. It covers the algorithms most likely to
+The suite currently has **116 tests**, all passing. It covers the algorithms most likely to
 silently break:
 
 ### Mastery (`lib/mastery.ts`)
@@ -375,4 +375,4 @@ npm run build
 npm run preview
 ```
 
-Expected: 107 passing tests, TypeScript passes, Vite production build completes.
+Expected: 116 passing tests, TypeScript passes, Vite production build completes.

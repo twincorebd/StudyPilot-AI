@@ -34,7 +34,7 @@ import { averageAccuracy } from '../../lib/ai'
 import { dailyGoalProgress } from '../../lib/economy'
 import { showStartHere, startHereSteps } from '../../lib/startHere'
 import { achievementById, levelForXp } from '../../lib/achievements'
-import { addDays, cx, formatDate, gradeToStage, greeting, minutesLabel, relativeDay, STAGE_META } from '../../lib/utils'
+import { addDays, cx, daysUntil, formatDate, gradeToStage, greeting, minutesLabel, relativeDay, STAGE_META } from '../../lib/utils'
 import { Avatar, Button, Card, EmptyState, Modal, Progress, Ring, SectionHeader, Stat, SubjectIcon } from '../../components/ui'
 import { WidgetGrid } from '../../components/WidgetGrid'
 import { TourVideoButton } from '../../components/TourVideo'
@@ -213,7 +213,7 @@ export function StudentDashboard() {
               {junior
                 ? `You have ${openTasks.length} little ${openTasks.length === 1 ? 'job' : 'jobs'} and ${goalLine}. ${nextTask ? `Let’s start with “${nextTask.title}”.` : 'Choose a fun quiz to collect stars!'}`
                 : nextExam
-                  ? `${nextExam.type === 'exam' ? 'Exam' : 'Test'} in ${Math.max(0, Math.ceil((new Date(nextExam.due).getTime() - now.getTime()) / 86400000))} days: ${nextExam.title}. Your plan already prioritises ${priorities.plan[0]?.subjectName ?? 'the weakest evidence'}.`
+                  ? `${nextExam.type === 'exam' ? 'Exam' : 'Test'} in ${Math.max(0, daysUntil(nextExam.due, now))} days: ${nextExam.title}. Your plan already prioritises ${priorities.plan[0]?.subjectName ?? 'the weakest evidence'}.`
                   : nextTask
                     ? `Your highest-value next block is “${nextTask.title}”. ${minutesLabel(priorities.allocated)} planned in a ${minutesLabel(priorities.budget)} window.`
                     : 'Your day is clear. Use a short baseline quiz so tomorrow’s plan has real evidence to work with.'}

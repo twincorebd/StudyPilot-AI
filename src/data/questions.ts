@@ -592,6 +592,14 @@ export interface BuildQuizOptions {
 }
 
 /** Builds a quiz from verified templates. Deterministic when a seed is given. */
+/** The question underneath its format: a generated maths question asked as true/false
+ *  ("True or false: … The answer is 7.") has the same stem as its multiple-choice form,
+ *  so one quiz never asks the same equation twice. */
+export function questionStem(q: Pick<QuizQuestion, 'id' | 'prompt'>): string {
+  if (!q.id.startsWith('gen:')) return q.prompt
+  return q.prompt.replace(/^True or false: /, '').replace(/ The answer is .*\.$/, '')
+}
+
 export function buildQuiz(config: QuizConfig, options: BuildQuizOptions = {}): QuizQuestion[] {
   const target = targetDifficulty(options.grade, config.difficulty)
   const seedBase = options.seed ?? Math.floor(Math.random() * 1_000_000)
@@ -646,7 +654,7 @@ export function buildQuiz(config: QuizConfig, options: BuildQuizOptions = {}): Q
     }
 
     if (!candidate) continue
-    if (prompts.has(candidate.prompt) && i < 100) continue
+    if (prompts.has(questionStem(candidate)) && i < 100) continue
 
     // Multi-select is offered when explicitly requested.
     if (types.includes('multi') && chosen.length < config.questionCount && random() < 0.14) {
@@ -674,8 +682,8 @@ export function buildQuiz(config: QuizConfig, options: BuildQuizOptions = {}): Q
       candidate = { ...candidate, type: 'mcq', options: candidate.options ?? ['True', 'False'], answer: candidate.answer }
     }
 
-    if (prompts.has(candidate.prompt)) continue
-    prompts.add(candidate.prompt)
+    if (prompts.has(questionStem(candidate))) continue
+    prompts.add(questionStem(candidate))
     chosen.push(candidate)
   }
 

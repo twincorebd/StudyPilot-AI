@@ -1,6 +1,6 @@
 import type { AIPrefs, Flashcard, MasteryEntry, Profile, QuizConfig, StudentData, Subject, Task } from '../types'
 import { computePriorities, studyStreak } from './priority'
-import { average, formatDate, minutesLabel, relativeDay, round, uid } from './utils'
+import { average, daysUntil, formatDate, minutesLabel, relativeDay, round, uid } from './utils'
 import { dueRevisionTopics, weakTopics } from './mastery'
 import { overallAverage } from './grades'
 import { buildQuiz, findFacts, getTopicsForSubject, searchWords } from '../data/questions'
@@ -337,7 +337,7 @@ export function offlineAssistantReply(prompt: string, ctx: AssistantContext): As
       return { text: 'There is no upcoming test or exam on your calendar. Add one in My Work, with a date and two reminder offsets, and I will build a countdown revision plan around it.', source: 'offline', actions: [{ label: 'Add an exam', path: '/work?new=exam' }] }
     }
     const subject = lessons.find((s) => s.id === exam.subjectId)
-    const days = Math.ceil((new Date(exam.due).getTime() - now.getTime()) / 86400000)
+    const days = daysUntil(exam.due, now)
     const subjectWeak = weak.filter((w) => w.subjectId === exam.subjectId)
     const phase = days > 10 ? 'foundation + retrieval' : days > 3 ? 'targeted weak-topic retrieval' : 'final retrieval + past-paper timing'
     const plan = days > 10

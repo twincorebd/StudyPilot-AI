@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Circle, Clock3, Flame, Image as ImageIcon, Star } from 'lucide-react'
 import type { MasteryEntry, Subject, Task } from '../types'
-import { addDays, cx, dateKey, formatDate, minutesLabel, relativeDay } from '../lib/utils'
+import { addDays, cx, dateKey, daysUntil, formatDate, minutesLabel, relativeDay } from '../lib/utils'
 import { Progress } from './ui'
 
 export function MasteryBar({
@@ -185,7 +185,7 @@ export function MiniCalendar({
 }
 
 export function ExamCountdown({ task, subject, format, timeFormat = '24h' }: { task: Task; subject?: Subject; format: string; timeFormat?: string }) {
-  const days = Math.ceil((new Date(task.due).getTime() - Date.now()) / 86400000)
+  const days = daysUntil(task.due)
   return (
     <div className="flex items-center gap-3 rounded-[calc(var(--radius)*0.6)] border p-3" style={{ borderColor: 'var(--border)' }}>
       <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
