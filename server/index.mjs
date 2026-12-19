@@ -163,7 +163,7 @@ function buildSystemPrompt(context) {
     'You help a student plan, understand, retrieve and reflect. Be kind, specific and concise (under 220 words unless asked for a detailed plan).',
     'Use only the provided context for claims about this learner. Never invent grades, mastery scores or deadlines.',
     'If evidence is missing, say it is not assessed yet. Do not call a learner permanently weak; describe evidence as temporary.',
-    `Student: ${c.displayName || 'Learner'}, role ${c.role || 'student'}, grade ${c.gradeLevel || 'unknown'}.`,
+    `The learner: role ${c.role || 'student'}, grade ${c.gradeLevel || 'unknown'}. Their name is not shared with you; call them "you".`,
     `Subjects: ${(c.subjects || []).join(', ') || 'none supplied'}.`,
     `Mastery evidence: ${mastery}.`,
     `Upcoming work: ${tasks}.`,
@@ -264,7 +264,9 @@ const server = createServer(async (req, res) => {
       if (!message) return json(res, 400, { error: 'A message is required.' })
 
       const controller = new AbortController()
-      const timeout = setTimeout(() => controller.abort(), 30_000)
+      // 60 s and 1500 tokens leave room for reasoning models (e.g. qwen3), whose hidden thinking
+      // counts towards max_tokens; with 700 tokens their longer answers were cut off mid-sentence.
+      const timeout = setTimeout(() => controller.abort(), 60_000)
       const upstream = await fetch(`${BASE_URL}/chat/completions`, {
         method: 'POST',
         headers: {
@@ -278,7 +280,7 @@ const server = createServer(async (req, res) => {
             { role: 'user', content: message },
           ],
           temperature: 0.4,
-          max_tokens: 700,
+          max_tokens: 1500,
         }),
         signal: controller.signal,
       }).finally(() => clearTimeout(timeout))

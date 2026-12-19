@@ -27,8 +27,12 @@ There are two modes, and the UI labels both:
   This is the default and is not a language model.
 - **Live AI** — optional, through a secure Node proxy with the API key on the server only.
 
-We do not show a hardcoded chat answer and call it AI. The assistant says when a request is
-outside its offline knowledge.
+We do not show a hardcoded chat answer and call it AI. For a study question the offline engine
+looks in four places, in order: (1) the student's own notes, (2) the checked question bank,
+(3) a small starter library of explanations our team wrote and checked, and (4) if none match,
+it says it could not find the answer and suggests adding a note or asking a teacher. It matches
+by counting how many of the question's keywords appear in each note or fact, and every reply
+says which source it used.
 
 ### 4. How does mastery work?
 

@@ -3,7 +3,7 @@ import { computePriorities, studyStreak } from './priority'
 import { average, formatDate, minutesLabel, relativeDay, round, uid } from './utils'
 import { dueRevisionTopics, weakTopics } from './mastery'
 import { overallAverage } from './grades'
-import { buildQuiz, getTopicsForSubject } from '../data/questions'
+import { buildQuiz, findFacts, getTopicsForSubject, searchWords } from '../data/questions'
 
 export interface AssistantAction {
   label: string
@@ -100,16 +100,70 @@ function findExplainerKey(text: string): string | null {
   return keys.find((k) => lower.includes(k)) ?? (lower.includes('plant') ? 'photosynthesis' : lower.includes('cell') ? 'cells' : lower.includes('force') ? 'forces' : null)
 }
 
+/** Question words that carry no topic meaning, on top of STOP_WORDS. */
+const QUESTION_FILLER = new Set('what which who whom whose explain tell describe define meaning mean please help understand know my me i im give show quick simple'.split(' '))
+
+/** The words of a question that say what it is about (from searchWords, minus stop and filler words). */
+export function questionKeywords(prompt: string): string[] {
+  // Drop common words first, before the plural rule turns e.g. "does" into "doe".
+  const kept = (prompt.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length >= 3 && !STOP_WORDS.has(w) && !QUESTION_FILLER.has(w))
+  return [...searchWords(kept.join(' '))]
+}
+
+export type AnswerSource = 'note' | 'question-bank' | 'starter-library'
+
+/**
+ * Looks for an answer in this order and stops at the first source that matches:
+ *  1. the student's own notes, 2. the checked question bank, 3. the starter library (EXPLAINERS).
+ * A note or fact matches when it contains more than half of the question's keywords
+ * (a word in a note's title counts double when picking the best note). Returns null when
+ * nothing matches, so the caller can say so honestly instead of inventing an answer.
+ */
+export function lookupAnswer(prompt: string, student: StudentData, prefs: AIPrefs): { text: string; source: AnswerSource } | null {
+  const keywords = questionKeywords(prompt)
+
+  if (keywords.length) {
+    let best: { note: StudentData['notes'][number]; score: number } | null = null
+    for (const note of student.notes) {
+      const title = searchWords(note.title)
+      const content = searchWords(note.content)
+      const matched = keywords.filter((k) => title.has(k) || content.has(k))
+      if (matched.length <= keywords.length / 2) continue
+      const score = matched.reduce((sum, k) => sum + (title.has(k) ? 2 : 1), 0)
+      if (!best || score > best.score) best = { note, score }
+    }
+    if (best) {
+      return {
+        text: `From your note “${best.note.title}”:\n\n${summariseText(best.note.content)}`,
+        source: 'note',
+      }
+    }
+
+    const facts = findFacts(keywords, 2)
+    if (facts.length) {
+      return {
+        text: `From the checked StudyPilot question bank:\n\n${facts.map((f) => `• ${f.question} ${f.answer}. ${f.why}`).join('\n')}`,
+        source: 'question-bank',
+      }
+    }
+  }
+
+  const topic = findExplainerKey(prompt.toLowerCase())
+  if (topic) {
+    return {
+      text: `From the StudyPilot starter library (written and checked by our team):\n\n${pickExplainText(topic, prefs)}`,
+      source: 'starter-library',
+    }
+  }
+  return null
+}
+
+const CAPABILITIES = 'I can see your real study data and can help with:\n\n• A daily plan that fits your available time\n• Answers from your own notes and the checked question bank\n• Explanations of core concepts (algebra, geometry, fractions, cells, forces, photosynthesis, grammar, essay and exam technique)\n• Personalised quizzes, mistake analysis and weak-topic reviews\n• Exam countdown plans and task breakdowns\n• Summaries and flashcards from your own notes'
+
 function matchSubject(text: string, subjects: Subject[]): Subject | undefined {
   const lower = text.toLowerCase()
   return subjects.find((s) => lower.includes(s.name.toLowerCase()) || lower.includes(s.key)) ??
     subjects.find((s) => lower.includes(s.name.slice(0, 4).toLowerCase()))
-}
-
-function toneWrap(text: string, prefs: AIPrefs): string {
-  if (prefs.tone === 'encouraging') return text
-  if (prefs.tone === 'professional') return text
-  return text
 }
 
 export interface AssistantContext {
@@ -147,28 +201,18 @@ export function offlineAssistantReply(prompt: string, ctx: AssistantContext): As
   const wants = (...words: string[]) => words.some((w) => lower.includes(w))
 
   // Explicit concept explanation.
+  // Explicit concept explanation: notes → question bank → starter library (see lookupAnswer).
+  // If none of them match, the question falls through to the other branches and the honest fallback.
   if (wants('explain', 'what is', 'how does', 'help me understand', 'meaning of')) {
     const subject = matchSubject(lower, lessons)
-    const topicMatch = Object.keys(EXPLAINERS).find((k) => lower.includes(k))
-    const topic = topicMatch ?? findExplainerKey(lower)
-    if (topic) {
+    const found = lookupAnswer(prompt, ctx.student, prefs)
+    if (found) {
       return {
-        text: pickExplainText(topic, prefs),
+        text: found.text,
         source: 'offline',
         actions: [
           ...(subject ? [quizAction(subject)] : []),
           { label: 'Find notes', path: '/learn?tab=notes' },
-        ],
-      }
-    }
-    if (subject) {
-      const weakest = weak.find((w) => w.subjectId === subject.id)
-      return {
-        text: `I can explain ${subject.name} using your own notes, but my offline concept library is strongest on core topics such as algebra, geometry, fractions, cells, forces, photosynthesis, grammar and exam technique. ${weakest ? `Your evidence currently points at ${weakest.topicName} as the most useful place to start.` : ''}\n\nYou can also paste a note into Summarise and I will build a verified summary, flashcard set and quiz draft from your own material — nothing is saved until you review it.`,
-        source: 'offline',
-        actions: [
-          { label: 'Open note tools', path: '/learn?tab=notes' },
-          quizAction(subject),
         ],
       }
     }
@@ -197,7 +241,8 @@ export function offlineAssistantReply(prompt: string, ctx: AssistantContext): As
     }
   }
 
-  if (wants('quiz', 'test me', 'practice questions')) {
+  // "Analyse my quiz mistakes" mentions "quiz" but belongs to the mistake branch below.
+  if (wants('quiz', 'test me', 'practice questions') && !wants('mistake', 'wrong answer', 'got wrong')) {
     const subject = matchSubject(lower, lessons) ?? lessons[0]
     if (!subject) {
       return { text: 'Add a subject first, then I can build a quiz from verified question templates.', source: 'offline', actions: [{ label: 'Add a subject', path: '/subjects' }] }
@@ -335,10 +380,23 @@ export function offlineAssistantReply(prompt: string, ctx: AssistantContext): As
     }
   }
 
-  // A safe, honest fallback.
+  // Last chance: answer from the student's notes, the question bank or the starter library.
   const subject = matchSubject(lower, lessons)
+  const found = lookupAnswer(prompt, ctx.student, prefs)
+  if (found) {
+    return {
+      text: found.text,
+      source: 'offline',
+      actions: [
+        ...(subject ? [quizAction(subject)] : []),
+        { label: 'Find notes', path: '/learn?tab=notes' },
+      ],
+    }
+  }
+
+  // A safe, honest fallback: nothing matched, so say so instead of guessing.
   return {
-    text: `I am the offline StudyPilot study engine, not a general-purpose language model. I can see your real study data and can help with:\n\n• A daily plan that fits your available time\n• Explanations of core concepts (algebra, geometry, fractions, cells, forces, photosynthesis, grammar, essay and exam technique)\n• Personalised quizzes, mistake analysis and weak-topic reviews\n• Exam countdown plans and task breakdowns\n• Summaries and flashcards from your own notes\n\n${subject ? `I noticed you mentioned ${subject.name}. ` : ''}Try asking “What should I study today?”, “Explain algebra”, “Quantize my mistakes” or “Build an exam plan”.${toneWrap('', prefs)}\n\nIf a live AI endpoint is configured on the server, the assistant can go beyond this verified library — the interface always tells you which mode is active.`,
+    text: `I couldn’t find this in your notes or in the checked question bank, so I won’t guess an answer. Try adding a note about it in My Learning, or ask your teacher.\n\nI am the offline StudyPilot study engine, not a general-purpose language model. ${CAPABILITIES}\n\n${subject ? `I noticed you mentioned ${subject.name}. ` : ''}Try asking “What should I study today?”, “Explain algebra”, “Analyse my quiz mistakes” or “Build an exam plan”.\n\nIf a live AI endpoint is configured on the server, the assistant can go beyond this verified library — the interface always tells you which mode is active.`,
     source: 'offline',
     actions: [
       { label: 'Build my plan', path: '/?focus=plan' },
@@ -361,8 +419,8 @@ export async function checkLiveAI(): Promise<{ available: boolean; model?: strin
   }
 }
 
+/** What live mode sends to the AI model: academic data only, never the learner's name. */
 export interface LiveContext {
-  displayName: string
   role: string
   gradeLevel?: number
   subjects: string[]
@@ -513,10 +571,6 @@ export function generateQuizDraft(content: string, title = 'Generated quiz', lim
     ranked: false,
     questions,
   }
-}
-
-export function fakeNoMore(): never {
-  throw new Error('unreachable')
 }
 
 export function makeFlashcard(subjectId: string, front: string, back: string, topicId?: string): Flashcard {

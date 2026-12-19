@@ -68,7 +68,6 @@ export function AssistantPage() {
   }, [messages, typing])
 
   const contextForLive = () => ({
-    displayName: activeProfile.displayName,
     role: activeProfile.role,
     gradeLevel: activeProfile.gradeLevel,
     subjects: activeStudent.subjects.map((s) => s.name),
