@@ -31,7 +31,10 @@ export default defineConfig({
     : {
         command: `npx vite --host 127.0.0.1 --port ${PORT} --strictPort`,
         url: baseURL,
-        reuseExistingServer: !process.env.CI,
+        // Never borrow a server another run started: that run stops it when it
+        // finishes, which breaks this one halfway. A second run at the same time
+        // fails at once with "already used" instead (use E2E_PORT for a second run).
+        reuseExistingServer: false,
         timeout: 120_000,
       },
 })

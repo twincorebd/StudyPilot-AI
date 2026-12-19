@@ -148,6 +148,11 @@ clashes with `npm run dev` on 5173. To test an already running copy instead, suc
 Pages build, set `E2E_BASE_URL`. Each test gets a fresh browser profile, so it always starts from
 the seeded demo data. Failures keep a screenshot, video and trace in `test-results/`.
 
+Run one suite at a time. Each run starts and stops its own server and clears `test-results/`, so
+a second run on the same port stops at once with an "already used" error rather than breaking
+the first one halfway. To run two at once, give the second its own port, for example
+`E2E_PORT=5181`, and expect the two runs to share `test-results/`.
+
 The suite has **74 tests** in `e2e/`, all passing:
 
 - **`auth.e2e.ts`**: the sign-in screen and demo accounts; empty, unknown-user and wrong-PIN
