@@ -16,9 +16,13 @@ npm run build        # tsc -b type-check, then vite build (this is the type-chec
 npm test             # vitest run (all tests)
 npx vitest run -t "name of test"   # single test by name
 npm run test:watch
+npm run test:e2e     # Playwright end-to-end suite (starts its own Vite on :5180)
+npx playwright test e2e/student.e2e.ts -g "My Work"   # one e2e file / test
 ```
 
 Automated tests live in `src/lib/__tests__/` (mostly `algorithms.test.ts`; `explain.test.ts` covers plan explanations and the Start here card) and cover the pure engines in `src/lib/` and `src/data/`. Seed data is dated relative to the real clock while tests use a fixed `now`, so don't assume seed records fall on or off the test's "today". Vitest globals are enabled (`types: ["vitest/globals"]`). There is no linter configured.
+
+End-to-end tests live in `e2e/*.e2e.ts` (named `.e2e.ts` so Vitest never picks them up) and drive the real app in Chromium (desktop + a Pixel 7 mobile project). `e2e/fixtures.ts` provides `signIn`/`signOut`/`goTo`/`heading`/`control` helpers, fails any test that throws an uncaught page error, and auto-dismisses the pop-quiz prompt. Each test starts with fresh localStorage (seeded demo data). Sign-up needs a verified email, so those tests stub `/api/auth/email/*` with `stubEmailServer()`. When you rename visible headings, buttons or nav labels, update the e2e selectors too.
 
 ## Live AI configuration
 

@@ -56,6 +56,7 @@ npm run dev:live     # local Ollama AI proxy + frontend together
 npm run build        # TypeScript check + production build
 npm run preview      # preview the production build
 npm test             # 116 automated tests (algorithms, sign-in, Google + email, accounts)
+npm run test:e2e     # 74 Playwright end-to-end tests in a real browser (see TESTING.md)
 npm run server       # optional secure live-AI proxy (port 8787)
 ```
 

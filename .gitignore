@@ -14,3 +14,8 @@ Thumbs.db
 
 # Submission copies (the video is already in demo-video/)
 submission/*.mp4
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

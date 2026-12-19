@@ -132,6 +132,47 @@ scores vary with browser and data.
 - Topic names match case-insensitively and ignore plurals; multi-word topics need every meaningful word.
 - Empty or unrelated text matches nothing.
 
+## End-to-end tests (Playwright)
+
+Run:
+
+```bash
+npx playwright install chromium   # once, downloads the test browser
+npm run test:e2e                  # headless run of the whole suite
+npm run test:e2e:ui               # interactive UI mode
+npm run test:e2e:report           # open the last HTML report
+```
+
+Playwright starts its own Vite dev server on port 5180 (override with `E2E_PORT`), so it never
+clashes with `npm run dev` on 5173. To test an already running copy instead, such as the GitHub
+Pages build, set `E2E_BASE_URL`. Each test gets a fresh browser profile, so it always starts from
+the seeded demo data. Failures keep a screenshot, video and trace in `test-results/`.
+
+The suite has **74 tests** in `e2e/`, all passing:
+
+- **`auth.e2e.ts`**: the sign-in screen and demo accounts; empty, unknown-user and wrong-PIN
+  errors; the 5-try lockout; the session surviving a reload; sign-out; each role's home page;
+  sign-up through onboarding. Sign-up requires a verified email, so the test stubs the email server
+  (`/api/auth/email/*`), and a second test checks the "not configured" message.
+- **`navigation.e2e.ts`**: every route for the student, teacher and parent renders its heading;
+  sidebar links work; role guards send other roles' pages home; unknown routes and signed-out
+  visits are handled; the Shop and Leaderboard are off by default for grade 8.
+- **`student.e2e.ts`**: dashboard sections and quick actions; adding, completing and deleting
+  a task (including after a reload); the work views; adding and opening subjects; creating a note;
+  the offline assistant answering suggested and typed questions; a full personalised quiz to the
+  results screen; the focus timer; marking notifications read; the pop-quiz preview; theme presets
+  and dark mode saving; every settings category; Leo's junior layout and coin shop.
+- **`teacher.e2e.ts`**: the dashboard; classroom tabs; publishing an announcement; publishing an
+  assignment to 8B Science and then **signing in as Maya to find it in her work** (cross-role);
+  generating an analytics brief.
+- **`parent.e2e.ts`**: switching between children; the Children page tabs; weekly and monthly
+  reports; downloading the report file and checking its contents; parent controls in Settings.
+- **`mobile.e2e.ts`** (Pixel 7 viewport): sign-in, the bottom dock, the navigation drawer and
+  signing out from it.
+
+Every test also fails if the page throws an uncaught JavaScript error. Live AI, real email
+delivery, Google sign-in and Supabase are not covered, because they need outside services.
+
 ## Manual QA checklist
 
 ### Sign-in
